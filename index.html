@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,viewport-fit=cover">
 <title>Akte Meridian: Detektivspiel kostenlos im Browser</title>
 <link rel="canonical" href="https://emilazar82.github.io/akte-meridian/">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:title" content="Akte Meridian"><meta property="og:description" content="Zeugen befragen, Hinweise sammeln, Haftbefehl ausstellen: ein Detektivspiel rund um die Welt."><meta property="og:url" content="https://emilazar82.github.io/akte-meridian/"><meta property="og:image" content="https://emilazar82.github.io/akte-meridian/vorschau.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0d1320">
@@ -20,6 +20,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5}
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 body{background:radial-gradient(1200px 600px at 30% -10%,#1a2740 0,var(--ink) 60%) fixed,var(--ink)}
 button,select{font:inherit}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
@@ -292,7 +293,7 @@ body.pano .dialog{z-index:8}body.pano .place{z-index:7;top:8px!important;bottom:
 @media (orientation:landscape){.sheet .mug{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .sheet{animation-name:fadein}
 html,body{height:100%;overflow:hidden}
-.wrap{height:100%;height:100dvh}
+.wrap{height:100%;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 .pgr{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;margin-top:6px}
 .pgr button{min-width:40px;min-height:34px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:18px;line-height:1;cursor:pointer}
 .pgr button:disabled{opacity:.3;cursor:default}
@@ -1124,5 +1125,6 @@ let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<320
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault();},o);
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))e.preventDefault();});})();
 </script>
+<script defer src="/heim.js"></script>
 </body>
 </html>
